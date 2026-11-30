@@ -157,4 +157,10 @@
     <string name="msg_you">我：%1$s</string>
     <string name="msg_goods_prefix">关于：%1$s</string>
     <string name="msg_send_failed">发送失败，请重试</string>
+
+    <!-- 语言切换弹窗 -->
+    <string name="lang_title">选择语言</string>
+    <string name="lang_chinese">中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_english">English</string>
 </resources>

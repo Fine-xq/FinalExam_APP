@@ -168,12 +168,30 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             .show()
     }
 
+    /** 切换语言：弹出单选菜单，在中文 / 日文 / 英文之间选择，选完立即生效。 */
     private fun switchLanguage() {
         val ctx = context ?: return
-        val next = if (LocaleManager.getLang(ctx) == "zh-CN") "en-US" else "zh-CN"
-        LocaleManager.setLang(ctx, next)
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(next))
-        activity?.recreate()
+        val langs = arrayOf("zh-CN", "ja-JP", "en-US")
+        val labels = arrayOf(
+            getString(R.string.lang_chinese),
+            getString(R.string.lang_japanese),
+            getString(R.string.lang_english)
+        )
+        val current = LocaleManager.getLang(ctx)
+        val checked = langs.indexOf(current).let { if (it < 0) 0 else it }
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.lang_title)
+            .setSingleChoiceItems(labels, checked) { dialog, which ->
+                val target = langs[which]
+                if (target != current) {
+                    LocaleManager.setLang(ctx, target)
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(target))
+                    activity?.recreate()
+                }
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+            .show()
     }
 
     private fun confirmLogout() {

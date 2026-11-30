@@ -157,4 +157,10 @@
     <string name="msg_you">Me: %1$s</string>
     <string name="msg_goods_prefix">About: %1$s</string>
     <string name="msg_send_failed">Failed to send, please retry</string>
+
+    <!-- Language picker -->
+    <string name="lang_title">Select language</string>
+    <string name="lang_chinese">中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_english">English</string>
 </resources>
