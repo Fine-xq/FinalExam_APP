@@ -14,5 +14,7 @@ data class Order(
     val buyerName: String,
     val sellerId: Int,
     val sellerName: String,
-    val time: Long
+    val time: Long,
+    /** 订单状态 key，取值见 [OrderStatus]；旧数据缺失时由 Repository 迁移为已完成。 */
+    val status: String = OrderStatus.PENDING_SHIP.key
 ) : Serializable

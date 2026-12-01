@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">フリマ</string>
+    <string name="app_subtitle">クラスメイト同士で不用品を売買</string>
+
+    <string name="hint_username">ユーザー名</string>
+    <string name="hint_password">パスワード</string>
+    <string name="action_login">ログイン</string>
+    <string name="action_register">新規登録</string>
+    <string name="hint_demo">デモアカウント：admin / 123456</string>
+    <string name="welcome_back">おかえりなさい、%1$s さん</string>
+    <string name="login_empty">ユーザー名とパスワードは必須です</string>
+    <string name="login_failed">ユーザー名またはパスワードが違います</string>
+    <string name="register_success">登録が完了し、自動ログインしました</string>
+    <string name="register_failed">ユーザー名は既に存在します</string>
+    <string name="register_too_short">パスワードは3文字以上必要です</string>
+
+    <string name="tab_all">すべて</string>
+    <string name="cat_appliance">家電</string>
+    <string name="cat_fruit">果物</string>
+    <string name="cat_digital">デジタル</string>
+    <string name="cat_clothing">ファッション</string>
+    <string name="cat_book">本</string>
+    <string name="cat_other">その他</string>
+
+    <string name="action_publish">商品を出品</string>
+    <string name="publish_title">不用品を出品</string>
+    <string name="hint_goods_name">商品名</string>
+    <string name="hint_goods_price">価格（元）</string>
+    <string name="hint_goods_desc">商品説明</string>
+    <string name="label_category">商品カテゴリ</string>
+    <string name="label_cover">カバー画像</string>
+    <string name="hint_pick_cover">タップしてカバーを追加（任意）</string>
+    <string name="action_change_cover">タップしてカバーを変更</string>
+    <string name="pick_cover_failed">画像の読み込みに失敗しました。再試行してください</string>
+    <string name="cover_pick_title">商品画像を追加</string>
+    <string name="cover_from_gallery">ギャラリーから選択</string>
+    <string name="cover_from_camera">カメラで撮影</string>
+    <string name="cover_camera_unavailable">使用可能なカメラアプリが見つかりません</string>
+    <string name="action_submit">出品する</string>
+    <string name="publish_success">出品しました</string>
+    <string name="publish_invalid">商品情報をすべて入力してください</string>
+    <string name="publish_invalid_price">正しい価格を入力してください</string>
+
+    <string name="detail_title">商品詳細</string>
+    <string name="label_desc">商品説明</string>
+    <string name="price_format">¥%1$s</string>
+    <string name="category_label">カテゴリ：%1$s</string>
+    <string name="seller_label">出品者：%1$s</string>
+    <string name="detail_meta">%1$s　·　%2$s</string>
+    <string name="status_on_sale">出品中</string>
+    <string name="status_sold">売り切れ</string>
+    <string name="own_goods_hint">これはあなたが出品した商品です</string>
+
+    <string name="buy_confirm_title">購入確認</string>
+    <string name="buy_confirm_message">「%2$s」を ¥%1$s で購入しますか？</string>
+    <string name="action_buy">購入</string>
+    <string name="action_confirm">確認</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="buy_success">購入しました</string>
+    <string name="buy_failed">この商品は売り切れか購入できません</string>
+    <string name="buy_own_goods">自分の商品は購入できません</string>
+
+    <string name="edit_title">商品を編集</string>
+    <string name="action_edit">編集</string>
+    <string name="action_save">変更を保存</string>
+    <string name="edit_success">変更を保存しました</string>
+    <string name="edit_failed">売り切れた商品は編集できません</string>
+
+    <string name="delete_confirm_title">商品を削除</string>
+    <string name="delete_confirm_message">「%1$s」を削除しますか？</string>
+    <string name="action_delete">削除</string>
+    <string name="delete_success">削除しました</string>
+    <string name="delete_failed">売り切れた商品は削除できません</string>
+
+    <string name="menu_my_goods">出品商品</string>
+    <string name="menu_my_orders">注文履歴</string>
+    <string name="menu_switch_lang">言語を切り替え</string>
+    <string name="menu_about">このアプリについて</string>
+    <string name="menu_logout">ログアウト</string>
+    <string name="menu_profile">プロフィール</string>
+    <string name="profile_title">プロフィール</string>
+    <string name="profile_account_label">アカウント</string>
+    <string name="section_my_info">個人情報</string>
+    <string name="label_nickname">ニックネーム</string>
+    <string name="hint_nickname">ニックネームを入力</string>
+    <string name="label_phone">電話番号</string>
+    <string name="hint_phone">電話番号を入力</string>
+    <string name="label_address">お届け先住所</string>
+    <string name="hint_address">お届け先住所を入力（寮／棟など）</string>
+    <string name="action_save_profile">プロフィールを保存</string>
+    <string name="profile_saved">プロフィールを保存しました</string>
+    <string name="section_shortcuts">ショートカット</string>
+    <string name="shortcut_my_goods">📦  出品商品</string>
+    <string name="shortcut_my_orders">📋  注文履歴</string>
+    <string name="shortcut_change_account">🔑  アカウントとパスワードを変更</string>
+    <string name="change_account_title">アカウントとパスワードを変更</string>
+    <string name="hint_new_username">アカウント</string>
+    <string name="hint_old_password">現在のパスワード</string>
+    <string name="hint_new_password">新しいパスワード（空欄で変更なし）</string>
+    <string name="account_updated">アカウントを更新しました</string>
+    <string name="password_wrong">現在のパスワードが違います</string>
+    <string name="username_taken">このアカウント名は既に使われています</string>
+    <string name="account_invalid">正しいアカウント名と現在のパスワードを入力してください</string>
+    <string name="shortcut_lang">🌐  言語を切り替え</string>
+    <string name="shortcut_about">ℹ️  このアプリについて</string>
+    <string name="shortcut_logout">🚪  ログアウト</string>
+    <string name="logout_confirm_title">ログアウト</string>
+    <string name="logout_confirm_message">現在のアカウントからログアウトしますか？</string>
+    <string name="action_logout">ログアウト</string>
+    <string name="about_title">このアプリについて</string>
+    <string name="about_message">フリマ\n\nAndroid 期末課題\n・ログイン／登録（ファイル直列化）\n・複数 Activity 遷移\n・Fragment + ViewPager2 カテゴリ\n・RecyclerView 一覧\n・メニューとダイアログ\n・Service + MediaPlayer 音声\n・ネットワーク画像読み込み\n\nデモアカウント：admin / 123456</string>
+
+    <string name="my_goods_title">出品商品</string>
+    <string name="orders_title">注文履歴</string>
+    <string name="tab_bought">購入した商品</string>
+    <string name="tab_sold">販売した商品</string>
+    <string name="empty_goods">まだ商品がありません。右下のボタンで出品してみましょう</string>
+    <string name="empty_my_goods">まだ商品を出品していません</string>
+    <string name="empty_orders">注文はまだありません</string>
+    <string name="order_info">購入者：%1$s　出品者：%2$s</string>
+    <string name="order_bought">購入</string>
+    <string name="order_sold">販売</string>
+    <string name="action_back">戻る</string>
+    <string name="cd_add">商品を出品</string>
+
+    <!-- 底部ナビゲーションと検索 -->
+    <string name="hint_search">商品を検索</string>
+    <string name="cd_search">検索</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_messages">メッセージ</string>
+    <string name="nav_cart">カート</string>
+    <string name="nav_profile">マイページ</string>
+    <string name="search_empty">該当する商品が見つかりません</string>
+
+    <!-- カート -->
+    <string name="empty_cart">カートは空です。商品を見てみましょう</string>
+    <string name="cart_total">合計：¥%1$s</string>
+    <string name="action_checkout">精算</string>
+    <string name="checkout_confirm_title">精算の確認</string>
+    <string name="checkout_confirm_message">合計 %1$d 点、¥%2$s です。精算しますか？</string>
+    <string name="checkout_success">%1$d 点の商品を精算しました</string>
+    <string name="checkout_failed">%1$d 点の商品は売り切れのため精算できません</string>
+    <string name="cart_removed">カートから削除しました</string>
+    <string name="action_add_cart">カートに追加</string>
+    <string name="add_cart_success">カートに追加しました</string>
+    <string name="add_cart_exists">この商品は既にカートにあります</string>
+    <string name="add_cart_failed">この商品はカートに追加できません</string>
+
+    <!-- メッセージとチャット -->
+    <string name="empty_messages">まだメッセージがありません。商品ページから出品者に連絡しましょう</string>
+    <string name="action_contact_seller">出品者に連絡</string>
+    <string name="chat_empty">まだメッセージがありません。挨拶から始めましょう</string>
+    <string name="chat_goods_prefix">相談中：%1$s</string>
+    <string name="hint_message">メッセージを入力…</string>
+    <string name="action_send">送信</string>
+    <string name="msg_you">自分：%1$s</string>
+    <string name="msg_goods_prefix">商品：%1$s</string>
+    <string name="msg_send_failed">送信に失敗しました。再試行してください</string>
+
+    <!-- 注文ステータス -->
+    <string name="order_status_pending_ship">発送待ち</string>
+    <string name="order_status_pending_receipt">受取待ち</string>
+    <string name="order_status_completed">完了</string>
+    <string name="order_status_cancelled">キャンセル済み</string>
+    <string name="order_filter_all">すべて</string>
+    <string name="order_filter_pending_ship">発送待ち</string>
+    <string name="order_filter_pending_receipt">受取待ち</string>
+    <string name="order_filter_completed">完了</string>
+    <string name="order_filter_cancelled">キャンセル済み</string>
+    <string name="action_ship">発送済みにする</string>
+    <string name="action_confirm_receive">受取確認</string>
+    <string name="action_cancel_order">注文をキャンセル</string>
+    <string name="action_review">評価する</string>
+    <string name="action_reviewed">評価済み</string>
+    <string name="ship_confirm_title">発送確認</string>
+    <string name="ship_confirm_message">商品を購入者に渡しましたか？</string>
+    <string name="ship_success">発送済みにしました</string>
+    <string name="receive_confirm_title">受取確認</string>
+    <string name="receive_confirm_message">商品を受け取りましたか？</string>
+    <string name="receive_success">受取を確認しました</string>
+    <string name="cancel_order_title">注文キャンセル</string>
+    <string name="cancel_order_message">この注文をキャンセルしますか？商品は再出品されます。</string>
+    <string name="cancel_order_success">注文をキャンセルしました</string>
+    <string name="order_action_failed">操作に失敗しました。もう一度お試しください</string>
+
+    <!-- 評価 -->
+    <string name="review_title">注文を評価</string>
+    <string name="review_hint">取引の感想を書いてください…</string>
+    <string name="review_submit">評価を送信</string>
+    <string name="review_invalid">星を選び、評価内容を入力してください</string>
+    <string name="review_success">評価を送信しました</string>
+    <string name="review_already">この注文は既に評価済みです</string>
+    <string name="seller_reviews_title">出品者の評価</string>
+    <string name="seller_rating_summary">%1$s 点 · %2$d 件の評価</string>
+    <string name="seller_rating_empty">評価はまだありません</string>
+
+    <!-- 言語選択ダイアログ -->
+    <string name="lang_title">言語を選択</string>
+    <string name="lang_chinese">中文</string>
+    <string name="lang_japanese">日本語</string>
+    <string name="lang_english">English</string>
+</resources>
