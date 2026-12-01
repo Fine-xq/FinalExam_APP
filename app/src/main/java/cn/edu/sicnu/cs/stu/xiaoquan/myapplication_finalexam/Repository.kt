@@ -353,6 +353,14 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
             .mapNotNull { item -> goods.find { it.id == item.goodsId } }
     }
 
+    override suspend fun removeFavorite(goodsId: Int, userId: Int): Boolean = synchronized(lock) {
+        val existed = favorites.any { it.goodsId == goodsId && it.userId == userId }
+        if (!existed) return@synchronized false
+        favorites.removeAll { it.goodsId == goodsId && it.userId == userId }
+        persistFavorites()
+        true
+    }
+
     // ---------------- 搜索历史 ----------------
 
     override suspend fun addSearchHistory(keyword: String, userId: Int) = synchronized(lock) {

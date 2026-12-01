@@ -125,6 +125,9 @@
     <string name="action_favorited">★ 已收藏</string>
     <string name="favorite_added">已加入收藏</string>
     <string name="favorite_removed">已取消收藏</string>
+    <string name="favorite_remove_title">取消收藏</string>
+    <string name="favorite_remove_message">确定取消收藏「%1$s」吗？</string>
+    <string name="favorite_remove_action">取消收藏</string>
     <string name="orders_title">我的订单</string>
     <string name="tab_bought">我买到的</string>
     <string name="tab_sold">我卖出的</string>

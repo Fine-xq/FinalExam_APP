@@ -125,6 +125,9 @@
     <string name="action_favorited">★ Favorited</string>
     <string name="favorite_added">Added to favorites</string>
     <string name="favorite_removed">Removed from favorites</string>
+    <string name="favorite_remove_title">Remove favorite</string>
+    <string name="favorite_remove_message">Remove “%1$s” from favorites?</string>
+    <string name="favorite_remove_action">Remove</string>
     <string name="orders_title">My orders</string>
     <string name="tab_bought">Bought</string>
     <string name="tab_sold">Sold</string>

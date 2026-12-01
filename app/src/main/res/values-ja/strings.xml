@@ -119,6 +119,9 @@
     <string name="action_favorited">★ お気に入り済み</string>
     <string name="favorite_added">お気に入りに追加しました</string>
     <string name="favorite_removed">お気に入りを解除しました</string>
+    <string name="favorite_remove_title">お気に入りを解除</string>
+    <string name="favorite_remove_message">「%1$s」をお気に入りから解除しますか？</string>
+    <string name="favorite_remove_action">解除</string>
     <string name="browse_delete_title">閲覧履歴を削除</string>
     <string name="browse_delete_message">「%1$s」の閲覧履歴を削除しますか？</string>
     <string name="browse_deleted">履歴から削除しました</string>

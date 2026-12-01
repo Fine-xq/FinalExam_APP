@@ -17,8 +17,10 @@ class GoodsAdapter(
     private val onItemClick: (Goods) -> Unit,
     private val onActionClick: (Goods) -> Unit,
     private val onEditClick: ((Goods) -> Unit)? = null,
-    /** 为 true 时右侧按钮变为「删除」（用于浏览记录等本地列表），不显示编辑按钮。 */
-    private val deleteAction: Boolean = false
+    /** 为 true 时右侧按钮变为「删除/移除」（用于浏览记录、收藏等本地列表），不显示编辑按钮。 */
+    private val deleteAction: Boolean = false,
+    /** 删除/移除模式下右侧按钮的文案资源，为 0 时默认使用「删除」。 */
+    private val actionLabelRes: Int = 0
 ) : RecyclerView.Adapter<GoodsAdapter.GoodsViewHolder>() {
 
     private val items = ArrayList<Goods>()
@@ -72,9 +74,10 @@ class GoodsAdapter(
             itemView.alpha = if (goods.isSold) 0.55f else 1f
 
             if (deleteAction) {
-                // 浏览记录等场景：右侧仅保留删除按钮
+                // 浏览记录、收藏等场景：右侧仅保留移除按钮
                 edit.visibility = View.GONE
-                action.text = ctx.getString(R.string.action_delete)
+                action.text = if (actionLabelRes != 0) ctx.getString(actionLabelRes)
+                else ctx.getString(R.string.action_delete)
                 action.isEnabled = true
             } else if (isMine) {
                 action.text = ctx.getString(R.string.action_delete)

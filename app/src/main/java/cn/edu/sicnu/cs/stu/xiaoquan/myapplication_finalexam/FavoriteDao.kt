@@ -17,4 +17,7 @@ interface FavoriteDao {
 
     /** 当前用户收藏的商品列表，按最近收藏在前排序；商品被删除时自动剔除。 */
     suspend fun getFavoriteGoods(userId: Int): List<Goods>
+
+    /** 移除当前用户对某件商品的收藏，返回是否移除成功。 */
+    suspend fun removeFavorite(goodsId: Int, userId: Int): Boolean
 }
