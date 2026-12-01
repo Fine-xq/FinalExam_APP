@@ -132,6 +132,8 @@
     <string name="nav_cart">カート</string>
     <string name="nav_profile">マイページ</string>
     <string name="search_empty">該当する商品が見つかりません</string>
+    <string name="search_history_title">検索履歴</string>
+    <string name="search_history_clear">クリア</string>
 
     <!-- カート -->
     <string name="empty_cart">カートは空です。商品を見てみましょう</string>

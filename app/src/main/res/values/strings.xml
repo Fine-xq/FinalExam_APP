@@ -135,6 +135,8 @@
     <string name="nav_cart">购物车</string>
     <string name="nav_profile">我的</string>
     <string name="search_empty">没有找到相关商品</string>
+    <string name="search_history_title">搜索历史</string>
+    <string name="search_history_clear">清空</string>
 
     <!-- 购物车 -->
     <string name="empty_cart">购物车还是空的，去逛逛吧</string>

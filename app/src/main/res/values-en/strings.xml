@@ -135,6 +135,8 @@
     <string name="nav_cart">Cart</string>
     <string name="nav_profile">Me</string>
     <string name="search_empty">No matching items</string>
+    <string name="search_history_title">Search history</string>
+    <string name="search_history_clear">Clear</string>
 
     <!-- Cart -->
     <string name="empty_cart">Your cart is empty</string>
