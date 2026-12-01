@@ -115,6 +115,9 @@
     <string name="browse_title">浏览记录</string>
     <string name="shortcut_browse">🕒  浏览记录</string>
     <string name="empty_browse">还没有浏览记录，去逛逛商品吧</string>
+    <string name="browse_delete_title">删除浏览记录</string>
+    <string name="browse_delete_message">确定移除「%1$s」的浏览记录吗？</string>
+    <string name="browse_deleted">已移除浏览记录</string>
     <string name="favorite_title">我的收藏</string>
     <string name="shortcut_favorite">⭐  我的收藏</string>
     <string name="empty_favorite">还没有收藏商品，去逛逛吧</string>

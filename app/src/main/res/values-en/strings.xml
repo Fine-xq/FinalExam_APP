@@ -115,6 +115,9 @@
     <string name="browse_title">Recent views</string>
     <string name="shortcut_browse">🕒  Recent views</string>
     <string name="empty_browse">No items viewed yet</string>
+    <string name="browse_delete_title">Remove history</string>
+    <string name="browse_delete_message">Remove the record of “%1$s”?</string>
+    <string name="browse_deleted">Removed from history</string>
     <string name="favorite_title">Favorites</string>
     <string name="shortcut_favorite">⭐  Favorites</string>
     <string name="empty_favorite">No favorites yet</string>

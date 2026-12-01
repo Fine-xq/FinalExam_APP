@@ -318,6 +318,14 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
             .mapNotNull { item -> goods.find { it.id == item.goodsId } }
     }
 
+    override suspend fun deleteBrowse(goodsId: Int, userId: Int): Boolean = synchronized(lock) {
+        val existed = browse.any { it.goodsId == goodsId && it.userId == userId }
+        if (!existed) return@synchronized false
+        browse.removeAll { it.goodsId == goodsId && it.userId == userId }
+        persistBrowse()
+        true
+    }
+
     // ---------------- 收藏 ----------------
 
     override suspend fun toggleFavorite(goodsId: Int, userId: Int): Boolean = synchronized(lock) {
