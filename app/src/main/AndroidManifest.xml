@@ -42,6 +42,10 @@
             android:exported="false" />
 
         <activity
+            android:name="cn.edu.sicnu.cs.stu.xiaoquan.myapplication_finalexam.BrowseActivity"
+            android:exported="false" />
+
+        <activity
             android:name="cn.edu.sicnu.cs.stu.xiaoquan.myapplication_finalexam.ChatActivity"
             android:exported="false" />
 

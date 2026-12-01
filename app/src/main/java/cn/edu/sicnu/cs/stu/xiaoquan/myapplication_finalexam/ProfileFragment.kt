@@ -47,6 +47,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         view.findViewById<View>(R.id.row_my_orders).setOnClickListener {
             startActivity(Intent(requireContext(), OrdersActivity::class.java))
         }
+        view.findViewById<View>(R.id.row_browse).setOnClickListener {
+            startActivity(Intent(requireContext(), BrowseActivity::class.java))
+        }
         view.findViewById<View>(R.id.row_account).setOnClickListener { showChangeAccountDialog() }
         view.findViewById<View>(R.id.row_lang).setOnClickListener { switchLanguage() }
         view.findViewById<View>(R.id.row_about).setOnClickListener { showAbout() }

@@ -112,6 +112,9 @@
     <string name="about_message">Market\n\nAndroid final project\n· Login / register (file serialization)\n· Multiple Activities\n· Fragment + ViewPager2 categories\n· RecyclerView list\n· Menus and dialogs\n· Service + MediaPlayer sound\n· Network-loaded cover images\n\nDemo account: admin / 123456</string>
 
     <string name="my_goods_title">My items</string>
+    <string name="browse_title">Recent views</string>
+    <string name="shortcut_browse">🕒  Recent views</string>
+    <string name="empty_browse">No items viewed yet</string>
     <string name="orders_title">My orders</string>
     <string name="tab_bought">Bought</string>
     <string name="tab_sold">Sold</string>
