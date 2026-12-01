@@ -115,6 +115,13 @@
     <string name="browse_title">Recent views</string>
     <string name="shortcut_browse">🕒  Recent views</string>
     <string name="empty_browse">No items viewed yet</string>
+    <string name="favorite_title">Favorites</string>
+    <string name="shortcut_favorite">⭐  Favorites</string>
+    <string name="empty_favorite">No favorites yet</string>
+    <string name="action_favorite">☆ Favorite</string>
+    <string name="action_favorited">★ Favorited</string>
+    <string name="favorite_added">Added to favorites</string>
+    <string name="favorite_removed">Removed from favorites</string>
     <string name="orders_title">My orders</string>
     <string name="tab_bought">Bought</string>
     <string name="tab_sold">Sold</string>

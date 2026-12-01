@@ -112,6 +112,13 @@
     <string name="about_message">フリマ\n\nAndroid 期末課題\n・ログイン／登録（ファイル直列化）\n・複数 Activity 遷移\n・Fragment + ViewPager2 カテゴリ\n・RecyclerView 一覧\n・メニューとダイアログ\n・Service + MediaPlayer 音声\n・ネットワーク画像読み込み\n\nデモアカウント：admin / 123456</string>
 
     <string name="my_goods_title">出品商品</string>
+    <string name="favorite_title">お気に入り</string>
+    <string name="shortcut_favorite">⭐  お気に入り</string>
+    <string name="empty_favorite">お気に入りの商品はまだありません</string>
+    <string name="action_favorite">☆ お気に入り</string>
+    <string name="action_favorited">★ お気に入り済み</string>
+    <string name="favorite_added">お気に入りに追加しました</string>
+    <string name="favorite_removed">お気に入りを解除しました</string>
     <string name="orders_title">注文履歴</string>
     <string name="tab_bought">購入した商品</string>
     <string name="tab_sold">販売した商品</string>

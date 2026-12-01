@@ -115,6 +115,13 @@
     <string name="browse_title">浏览记录</string>
     <string name="shortcut_browse">🕒  浏览记录</string>
     <string name="empty_browse">还没有浏览记录，去逛逛商品吧</string>
+    <string name="favorite_title">我的收藏</string>
+    <string name="shortcut_favorite">⭐  我的收藏</string>
+    <string name="empty_favorite">还没有收藏商品，去逛逛吧</string>
+    <string name="action_favorite">☆ 收藏</string>
+    <string name="action_favorited">★ 已收藏</string>
+    <string name="favorite_added">已加入收藏</string>
+    <string name="favorite_removed">已取消收藏</string>
     <string name="orders_title">我的订单</string>
     <string name="tab_bought">我买到的</string>
     <string name="tab_sold">我卖出的</string>

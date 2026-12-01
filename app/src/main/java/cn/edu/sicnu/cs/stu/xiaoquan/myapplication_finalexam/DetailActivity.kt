@@ -33,6 +33,7 @@ class DetailActivity : BaseActivity() {
     private lateinit var btnBuy: MaterialButton
     private lateinit var btnCart: MaterialButton
     private lateinit var btnChat: MaterialButton
+    private lateinit var btnFavorite: MaterialButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +53,7 @@ class DetailActivity : BaseActivity() {
         btnBuy = findViewById(R.id.btn_buy)
         btnCart = findViewById(R.id.btn_cart)
         btnChat = findViewById(R.id.btn_chat)
+        btnFavorite = findViewById(R.id.btn_favorite)
 
         val goodsId = intent.getIntExtra(EXTRA_GOODS_ID, 0)
         lifecycleScope.launch {
@@ -121,6 +123,15 @@ class DetailActivity : BaseActivity() {
         }
         btnCart.setOnClickListener { addToCart(data) }
 
+        // 收藏按钮：先回查当前收藏状态，点击时在收藏 / 取消收藏之间切换
+        lifecycleScope.launch {
+            val favorited = withContext(Dispatchers.IO) {
+                Repository.isFavorited(data.id, Session.uid)
+            }
+            bindFavoriteState(favorited)
+        }
+        btnFavorite.setOnClickListener { toggleFavorite(data) }
+
         loadSellerReviews(data.sellerId)
     }
 
@@ -136,6 +147,28 @@ class DetailActivity : BaseActivity() {
             }
             Toast.makeText(this@DetailActivity, result, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    /** 切换收藏状态，并按最新状态刷新按钮文案与提示。 */
+    private fun toggleFavorite(data: Goods) {
+        lifecycleScope.launch {
+            val favorited = withContext(Dispatchers.IO) {
+                Repository.toggleFavorite(data.id, Session.uid)
+            }
+            bindFavoriteState(favorited)
+            Toast.makeText(
+                this@DetailActivity,
+                if (favorited) R.string.favorite_added else R.string.favorite_removed,
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    /** 根据收藏状态刷新收藏按钮的文案（未收藏 / 已收藏）。 */
+    private fun bindFavoriteState(favorited: Boolean) {
+        btnFavorite.text = getString(
+            if (favorited) R.string.action_favorited else R.string.action_favorite
+        )
     }
 
     /** 加载卖家信用分与全部成交评价。 */
