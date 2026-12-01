@@ -176,6 +176,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
         android:paddingTop="8dp"
@@ -190,21 +191,32 @@
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
             android:text="@string/action_favorite"
-            android:textSize="13sp" />
+            android:textSize="12sp"
+            app:contentInsetEnd="4dp"
+            app:contentInsetStart="4dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_chat"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
             android:text="@string/action_contact_seller"
-            android:textSize="13sp" />
+            android:textSize="12sp"
+            app:contentInsetEnd="4dp"
+            app:contentInsetStart="4dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_cart"
@@ -215,9 +227,14 @@
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
             android:text="@string/action_add_cart"
-            android:textSize="13sp" />
+            android:textSize="12sp"
+            app:contentInsetEnd="4dp"
+            app:contentInsetStart="4dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_buy"
@@ -227,8 +244,13 @@
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:maxLines="1"
             android:minWidth="0dp"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
             android:text="@string/action_buy"
-            android:textSize="13sp" />
+            android:textSize="12sp"
+            app:contentInsetEnd="4dp"
+            app:contentInsetStart="4dp" />
     </LinearLayout>
 </LinearLayout>
