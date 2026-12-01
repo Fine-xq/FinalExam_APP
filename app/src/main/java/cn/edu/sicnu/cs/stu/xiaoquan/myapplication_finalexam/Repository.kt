@@ -10,7 +10,7 @@ import java.io.ObjectOutputStream
  * 使用对象序列化 ObjectOutputStream 将用户、商品、订单写入应用私有目录，
  * 对应作业六中的“对象序列化和文件存储”。
  */
-object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
+object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao {
 
     private val lock = Any()
     private lateinit var dir: File
@@ -19,6 +19,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
     private val orders = ArrayList<Order>()
     private val carts = ArrayList<CartItem>()
     private val messages = ArrayList<ChatMessage>()
+    private val browse = ArrayList<BrowseItem>()
     private var initialized = false
 
     private val usersFile: File get() = File(dir, "users.dat")
@@ -26,6 +27,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
     private val ordersFile: File get() = File(dir, "orders.dat")
     private val cartsFile: File get() = File(dir, "carts.dat")
     private val messagesFile: File get() = File(dir, "messages.dat")
+    private val browseFile: File get() = File(dir, "browse.dat")
 
     fun init(context: Context) {
         if (initialized) return
@@ -37,6 +39,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
             orders.addAll(readList(ordersFile))
             carts.addAll(readList(cartsFile))
             messages.addAll(readList(messagesFile))
+            browse.addAll(readList(browseFile))
             seedIfEmpty()
             initialized = true
         }
@@ -286,6 +289,22 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
         orders.filter { it.sellerId == userId }.sortedByDescending { it.time }
     }
 
+    // ---------------- 浏览记录 ----------------
+
+    override suspend fun addBrowse(goodsId: Int, userId: Int): Boolean = synchronized(lock) {
+        if (goods.none { it.id == goodsId }) return false
+        browse.removeAll { it.goodsId == goodsId && it.userId == userId }
+        browse.add(BrowseItem(goodsId, userId))
+        persistBrowse()
+        true
+    }
+
+    override suspend fun getBrowseGoods(userId: Int): List<Goods> = synchronized(lock) {
+        browse.filter { it.userId == userId }
+            .sortedByDescending { it.viewedAt }
+            .mapNotNull { item -> goods.find { it.id == item.goodsId } }
+    }
+
     // ---------------- 文件读写 ----------------
 
     @Suppress("UNCHECKED_CAST")
@@ -313,6 +332,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
     private fun persistOrders() = write(ordersFile, ArrayList(orders))
     private fun persistCarts() = write(cartsFile, ArrayList(carts))
     private fun persistMessages() = write(messagesFile, ArrayList(messages))
+    private fun persistBrowse() = write(browseFile, ArrayList(browse))
 
     private fun seedIfEmpty() {
         val now = System.currentTimeMillis()
