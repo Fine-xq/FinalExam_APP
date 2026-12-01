@@ -158,6 +158,43 @@
     <string name="msg_goods_prefix">About: %1$s</string>
     <string name="msg_send_failed">Failed to send, please retry</string>
 
+    <!-- Order status flow -->
+    <string name="order_status_pending_ship">To ship</string>
+    <string name="order_status_pending_receipt">To receive</string>
+    <string name="order_status_completed">Completed</string>
+    <string name="order_status_cancelled">Cancelled</string>
+    <string name="order_filter_all">All</string>
+    <string name="order_filter_pending_ship">To ship</string>
+    <string name="order_filter_pending_receipt">To receive</string>
+    <string name="order_filter_completed">Completed</string>
+    <string name="order_filter_cancelled">Cancelled</string>
+    <string name="action_ship">Mark shipped</string>
+    <string name="action_confirm_receive">Confirm receipt</string>
+    <string name="action_cancel_order">Cancel order</string>
+    <string name="action_review">Review</string>
+    <string name="action_reviewed">Reviewed</string>
+    <string name="ship_confirm_title">Confirm shipment</string>
+    <string name="ship_confirm_message">Confirm that the item has been handed to the buyer?</string>
+    <string name="ship_success">Marked as shipped</string>
+    <string name="receive_confirm_title">Confirm receipt</string>
+    <string name="receive_confirm_message">Confirm that you have received the item?</string>
+    <string name="receive_success">Receipt confirmed</string>
+    <string name="cancel_order_title">Cancel order</string>
+    <string name="cancel_order_message">Cancel this order? The item will be listed again.</string>
+    <string name="cancel_order_success">Order cancelled</string>
+    <string name="order_action_failed">Action failed, please try again</string>
+
+    <!-- Reviews -->
+    <string name="review_title">Review order</string>
+    <string name="review_hint">Share your experience…</string>
+    <string name="review_submit">Submit review</string>
+    <string name="review_invalid">Please select a rating and write a review</string>
+    <string name="review_success">Review submitted</string>
+    <string name="review_already">This order has already been reviewed</string>
+    <string name="seller_reviews_title">Seller reviews</string>
+    <string name="seller_rating_summary">%1$s · %2$d reviews</string>
+    <string name="seller_rating_empty">No reviews yet</string>
+
     <!-- Language picker -->
     <string name="lang_title">Select language</string>
     <string name="lang_chinese">中文</string>

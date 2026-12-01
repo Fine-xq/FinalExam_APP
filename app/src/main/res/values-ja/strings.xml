@@ -158,6 +158,43 @@
     <string name="msg_goods_prefix">商品：%1$s</string>
     <string name="msg_send_failed">送信に失敗しました。再試行してください</string>
 
+    <!-- 注文ステータス -->
+    <string name="order_status_pending_ship">発送待ち</string>
+    <string name="order_status_pending_receipt">受取待ち</string>
+    <string name="order_status_completed">完了</string>
+    <string name="order_status_cancelled">キャンセル済み</string>
+    <string name="order_filter_all">すべて</string>
+    <string name="order_filter_pending_ship">発送待ち</string>
+    <string name="order_filter_pending_receipt">受取待ち</string>
+    <string name="order_filter_completed">完了</string>
+    <string name="order_filter_cancelled">キャンセル済み</string>
+    <string name="action_ship">発送済みにする</string>
+    <string name="action_confirm_receive">受取確認</string>
+    <string name="action_cancel_order">注文をキャンセル</string>
+    <string name="action_review">評価する</string>
+    <string name="action_reviewed">評価済み</string>
+    <string name="ship_confirm_title">発送確認</string>
+    <string name="ship_confirm_message">商品を購入者に渡しましたか？</string>
+    <string name="ship_success">発送済みにしました</string>
+    <string name="receive_confirm_title">受取確認</string>
+    <string name="receive_confirm_message">商品を受け取りましたか？</string>
+    <string name="receive_success">受取を確認しました</string>
+    <string name="cancel_order_title">注文キャンセル</string>
+    <string name="cancel_order_message">この注文をキャンセルしますか？商品は再出品されます。</string>
+    <string name="cancel_order_success">注文をキャンセルしました</string>
+    <string name="order_action_failed">操作に失敗しました。もう一度お試しください</string>
+
+    <!-- 評価 -->
+    <string name="review_title">注文を評価</string>
+    <string name="review_hint">取引の感想を書いてください…</string>
+    <string name="review_submit">評価を送信</string>
+    <string name="review_invalid">星を選び、評価内容を入力してください</string>
+    <string name="review_success">評価を送信しました</string>
+    <string name="review_already">この注文は既に評価済みです</string>
+    <string name="seller_reviews_title">出品者の評価</string>
+    <string name="seller_rating_summary">%1$s 点 · %2$d 件の評価</string>
+    <string name="seller_rating_empty">評価はまだありません</string>
+
     <!-- 言語選択ダイアログ -->
     <string name="lang_title">言語を選択</string>
     <string name="lang_chinese">中文</string>

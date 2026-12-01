@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
@@ -13,6 +15,9 @@ import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class DetailActivity : BaseActivity() {
 
@@ -114,6 +119,8 @@ class DetailActivity : BaseActivity() {
             )
         }
         btnCart.setOnClickListener { addToCart(data) }
+
+        loadSellerReviews(data.sellerId)
     }
 
     private fun addToCart(data: Goods) {
@@ -127,6 +134,49 @@ class DetailActivity : BaseActivity() {
                 }
             }
             Toast.makeText(this@DetailActivity, result, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** 加载卖家信用分与全部成交评价。 */
+    private fun loadSellerReviews(sellerId: Int) {
+        lifecycleScope.launch {
+            val (avg, count, reviews) = withContext(Dispatchers.IO) {
+                val (rating, n) = Repository.getSellerRating(sellerId)
+                Triple(rating, n, Repository.getReviewsForSeller(sellerId))
+            }
+            bindReviews(avg, count, reviews)
+        }
+    }
+
+    private fun bindReviews(avg: Double, count: Int, reviews: List<Review>) {
+        val ratingBar = findViewById<RatingBar>(R.id.rb_seller_rating)
+        val summary = findViewById<TextView>(R.id.tv_seller_rating_summary)
+        val empty = findViewById<TextView>(R.id.tv_review_empty)
+        val container = findViewById<LinearLayout>(R.id.layout_reviews)
+        container.removeAllViews()
+
+        if (reviews.isEmpty()) {
+            ratingBar.rating = 0f
+            summary.text = ""
+            empty.visibility = View.VISIBLE
+            return
+        }
+
+        ratingBar.rating = avg.toFloat()
+        summary.text = getString(
+            R.string.seller_rating_summary,
+            String.format(Locale.US, "%.1f", avg),
+            count
+        )
+        empty.visibility = View.GONE
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
+        reviews.forEach { review ->
+            val item = layoutInflater.inflate(R.layout.item_review, container, false)
+            item.findViewById<TextView>(R.id.tv_review_buyer).text = review.buyerName
+            item.findViewById<RatingBar>(R.id.rb_review_small).rating = review.rating.toFloat()
+            item.findViewById<TextView>(R.id.tv_review_content).text = review.content
+            item.findViewById<TextView>(R.id.tv_review_time).text = dateFormat.format(Date(review.time))
+            container.addView(item)
         }
     }
 

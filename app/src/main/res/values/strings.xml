@@ -158,6 +158,43 @@
     <string name="msg_goods_prefix">关于：%1$s</string>
     <string name="msg_send_failed">发送失败，请重试</string>
 
+    <!-- 订单状态流转 -->
+    <string name="order_status_pending_ship">待发货</string>
+    <string name="order_status_pending_receipt">待收货</string>
+    <string name="order_status_completed">已完成</string>
+    <string name="order_status_cancelled">已取消</string>
+    <string name="order_filter_all">全部状态</string>
+    <string name="order_filter_pending_ship">待发货</string>
+    <string name="order_filter_pending_receipt">待收货</string>
+    <string name="order_filter_completed">已完成</string>
+    <string name="order_filter_cancelled">已取消</string>
+    <string name="action_ship">标记发货</string>
+    <string name="action_confirm_receive">确认收货</string>
+    <string name="action_cancel_order">取消订单</string>
+    <string name="action_review">去评价</string>
+    <string name="action_reviewed">已评价</string>
+    <string name="ship_confirm_title">确认发货</string>
+    <string name="ship_confirm_message">确认已将商品交付给买家吗？</string>
+    <string name="ship_success">已标记发货</string>
+    <string name="receive_confirm_title">确认收货</string>
+    <string name="receive_confirm_message">确认已收到商品吗？</string>
+    <string name="receive_success">已确认收货</string>
+    <string name="cancel_order_title">取消订单</string>
+    <string name="cancel_order_message">确定取消该订单吗？取消后商品将重新上架。</string>
+    <string name="cancel_order_success">订单已取消</string>
+    <string name="order_action_failed">操作失败，请重试</string>
+
+    <!-- 成交评价 -->
+    <string name="review_title">评价订单</string>
+    <string name="review_hint">说说这次交易体验吧…</string>
+    <string name="review_submit">提交评价</string>
+    <string name="review_invalid">请选择星级并填写评价内容</string>
+    <string name="review_success">评价成功</string>
+    <string name="review_already">该订单已评价，请勿重复提交</string>
+    <string name="seller_reviews_title">卖家评价</string>
+    <string name="seller_rating_summary">%1$s 分 · %2$d 条评价</string>
+    <string name="seller_rating_empty">暂无评价，成交后可评价</string>
+
     <!-- 语言切换弹窗 -->
     <string name="lang_title">选择语言</string>
     <string name="lang_chinese">中文</string>

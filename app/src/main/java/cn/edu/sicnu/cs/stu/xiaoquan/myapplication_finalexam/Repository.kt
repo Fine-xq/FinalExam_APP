@@ -10,7 +10,7 @@ import java.io.ObjectOutputStream
  * 使用对象序列化 ObjectOutputStream 将用户、商品、订单写入应用私有目录，
  * 对应作业六中的“对象序列化和文件存储”。
  */
-object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
+object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, ReviewDao {
 
     private val lock = Any()
     private lateinit var dir: File
@@ -19,6 +19,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
     private val orders = ArrayList<Order>()
     private val carts = ArrayList<CartItem>()
     private val messages = ArrayList<ChatMessage>()
+    private val reviews = ArrayList<Review>()
     private var initialized = false
 
     private val usersFile: File get() = File(dir, "users.dat")
@@ -26,6 +27,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
     private val ordersFile: File get() = File(dir, "orders.dat")
     private val cartsFile: File get() = File(dir, "carts.dat")
     private val messagesFile: File get() = File(dir, "messages.dat")
+    private val reviewsFile: File get() = File(dir, "reviews.dat")
 
     fun init(context: Context) {
         if (initialized) return
@@ -37,6 +39,8 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
             orders.addAll(readList(ordersFile))
             carts.addAll(readList(cartsFile))
             messages.addAll(readList(messagesFile))
+            reviews.addAll(readList(reviewsFile))
+            migrateLegacyOrders()
             seedIfEmpty()
             initialized = true
         }
@@ -176,7 +180,8 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
                     buyerName = buyerName,
                     sellerId = target.sellerId,
                     sellerName = target.sellerName,
-                    time = System.currentTimeMillis()
+                    time = System.currentTimeMillis(),
+                    status = OrderStatus.PENDING_SHIP.key
                 )
             )
             // 商品一旦售出，其他用户购物车里的同款也一并清掉
@@ -286,6 +291,80 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
         orders.filter { it.sellerId == userId }.sortedByDescending { it.time }
     }
 
+    override suspend fun shipOrder(orderId: Int, sellerId: Int): Boolean = synchronized(lock) {
+        val index = orders.indexOfFirst { it.id == orderId }
+        if (index < 0) return false
+        val order = orders[index]
+        if (order.sellerId != sellerId || order.status != OrderStatus.PENDING_SHIP.key) return false
+        orders[index] = order.copy(status = OrderStatus.PENDING_RECEIPT.key)
+        persistOrders()
+        true
+    }
+
+    override suspend fun confirmReceive(orderId: Int, buyerId: Int): Boolean = synchronized(lock) {
+        val index = orders.indexOfFirst { it.id == orderId }
+        if (index < 0) return false
+        val order = orders[index]
+        if (order.buyerId != buyerId || order.status != OrderStatus.PENDING_RECEIPT.key) return false
+        orders[index] = order.copy(status = OrderStatus.COMPLETED.key)
+        persistOrders()
+        true
+    }
+
+    override suspend fun cancelOrder(orderId: Int, buyerId: Int): Boolean = synchronized(lock) {
+        val index = orders.indexOfFirst { it.id == orderId }
+        if (index < 0) return false
+        val order = orders[index]
+        if (order.buyerId != buyerId || order.status != OrderStatus.PENDING_SHIP.key) return false
+        orders[index] = order.copy(status = OrderStatus.CANCELLED.key)
+        // 取消后商品重新上架（已售商品不会被卖家删除，这里做存在性与状态保护）
+        val goodsIndex = goods.indexOfFirst { it.id == order.goodsId }
+        if (goodsIndex >= 0 && goods[goodsIndex].isSold) {
+            goods[goodsIndex] = goods[goodsIndex].copy(isSold = false)
+            persistGoods()
+        }
+        persistOrders()
+        true
+    }
+
+    // ---------------- 评价 ----------------
+
+    override suspend fun addReview(review: Review): Boolean = synchronized(lock) {
+        if (review.rating !in 1..5 || review.content.isBlank()) return false
+        val order = orders.find { it.id == review.orderId } ?: return false
+        if (order.buyerId != review.buyerId) return false
+        if (order.status != OrderStatus.COMPLETED.key) return false
+        if (reviews.any { it.orderId == review.orderId }) return false
+        val newId = (reviews.maxOfOrNull { it.id } ?: 4000) + 1
+        reviews.add(
+            review.copy(
+                id = newId,
+                content = review.content.trim(),
+                time = System.currentTimeMillis()
+            )
+        )
+        persistReviews()
+        true
+    }
+
+    override suspend fun getReviewForOrder(orderId: Int): Review? = synchronized(lock) {
+        reviews.find { it.orderId == orderId }
+    }
+
+    override suspend fun getReviewsForSeller(sellerId: Int): List<Review> = synchronized(lock) {
+        reviews.filter { it.sellerId == sellerId }.sortedByDescending { it.time }
+    }
+
+    override suspend fun getSellerRating(sellerId: Int): Pair<Double, Int> = synchronized(lock) {
+        val list = reviews.filter { it.sellerId == sellerId }
+        if (list.isEmpty()) return 0.0 to 0
+        list.map { it.rating }.average() to list.size
+    }
+
+    override suspend fun getReviewedOrderIds(buyerId: Int): Set<Int> = synchronized(lock) {
+        reviews.filter { it.buyerId == buyerId }.map { it.orderId }.toSet()
+    }
+
     // ---------------- 文件读写 ----------------
 
     @Suppress("UNCHECKED_CAST")
@@ -313,6 +392,20 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
     private fun persistOrders() = write(ordersFile, ArrayList(orders))
     private fun persistCarts() = write(cartsFile, ArrayList(carts))
     private fun persistMessages() = write(messagesFile, ArrayList(messages))
+    private fun persistReviews() = write(reviewsFile, ArrayList(reviews))
+
+    /** 旧版本订单缺少 status 字段（反序列化为 null），统一迁移为已完成。 */
+    private fun migrateLegacyOrders() {
+        var changed = false
+        for (i in orders.indices) {
+            val current = orders[i].status as String?
+            if (current.isNullOrBlank()) {
+                orders[i] = orders[i].copy(status = OrderStatus.COMPLETED.key)
+                changed = true
+            }
+        }
+        if (changed) persistOrders()
+    }
 
     private fun seedIfEmpty() {
         val now = System.currentTimeMillis()
@@ -366,6 +459,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao {
         persistGoods()
         persistOrders()
         persistMessages()
+        persistReviews()
     }
 
     private fun ensureDemoUser(username: String, nickname: String) {
