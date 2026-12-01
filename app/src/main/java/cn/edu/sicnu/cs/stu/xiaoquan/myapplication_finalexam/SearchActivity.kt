@@ -15,6 +15,8 @@ import cn.edu.sicnu.cs.xiaoquan.myapplication_finalexam.R
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -40,6 +42,9 @@ class SearchActivity : BaseActivity() {
 
     /** 当前结果对应的关键字，购买成功后用它刷新结果列表。 */
     private var currentKeyword = ""
+
+    /** 防抖记录历史的协程，输入过程中持续取消，停顿后再写入。 */
+    private var historyJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,7 +95,8 @@ class SearchActivity : BaseActivity() {
         currentKeyword = keyword
 
         if (keyword.isEmpty()) {
-            // 清空结果，恢复历史面板
+            // 清空结果，恢复历史面板；同时取消待执行的历史记录任务
+            historyJob?.cancel()
             adapter.submit(emptyList())
             recycler.visibility = View.GONE
             emptyView.visibility = View.GONE
@@ -111,6 +117,15 @@ class SearchActivity : BaseActivity() {
             val none = list.isEmpty()
             recycler.visibility = if (none) View.GONE else View.VISIBLE
             emptyView.visibility = if (none) View.VISIBLE else View.GONE
+        }
+
+        // 防抖：输入停顿 600ms 后自动把关键字写入历史，避免每个字符都落盘
+        historyJob?.cancel()
+        historyJob = lifecycleScope.launch {
+            delay(600)
+            withContext(Dispatchers.IO) {
+                Repository.addSearchHistory(keyword, Session.uid)
+            }
         }
     }
 
