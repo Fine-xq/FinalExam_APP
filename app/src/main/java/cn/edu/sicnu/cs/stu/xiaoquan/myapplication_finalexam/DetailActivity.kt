@@ -56,6 +56,7 @@ class DetailActivity : BaseActivity() {
                 return@launch
             }
             goods = data
+            withContext(Dispatchers.IO) { Repository.addBrowse(data.id, Session.uid) }
             bind(data)
         }
     }
