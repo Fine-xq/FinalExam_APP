@@ -10,7 +10,7 @@ import java.io.ObjectOutputStream
  * 使用对象序列化 ObjectOutputStream 将用户、商品、订单写入应用私有目录，
  * 对应作业六中的“对象序列化和文件存储”。
  */
-object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao, ReviewDao {
+object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao, ReviewDao, SearchHistoryDao {
 
     private val lock = Any()
     private lateinit var dir: File
@@ -21,7 +21,10 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
     private val messages = ArrayList<ChatMessage>()
     private val browse = ArrayList<BrowseItem>()
     private val reviews = ArrayList<Review>()
+    private val searchHistory = ArrayList<SearchHistoryItem>()
     private var initialized = false
+
+    private const val MAX_SEARCH_HISTORY = 20
 
     private val usersFile: File get() = File(dir, "users.dat")
     private val goodsFile: File get() = File(dir, "goods.dat")
@@ -30,6 +33,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
     private val messagesFile: File get() = File(dir, "messages.dat")
     private val browseFile: File get() = File(dir, "browse.dat")
     private val reviewsFile: File get() = File(dir, "reviews.dat")
+    private val searchHistoryFile: File get() = File(dir, "search_history.dat")
 
     fun init(context: Context) {
         if (initialized) return
@@ -43,6 +47,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
             messages.addAll(readList(messagesFile))
             browse.addAll(readList(browseFile))
             reviews.addAll(readList(reviewsFile))
+            searchHistory.addAll(readList(searchHistoryFile))
             migrateLegacyOrders()
             seedIfEmpty()
             initialized = true
@@ -310,6 +315,30 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
             .mapNotNull { item -> goods.find { it.id == item.goodsId } }
     }
 
+    // ---------------- 搜索历史 ----------------
+
+    override suspend fun addSearchHistory(keyword: String, userId: Int) = synchronized(lock) {
+        val kw = keyword.trim()
+        if (kw.isEmpty()) return
+        searchHistory.removeAll { it.userId == userId && it.keyword == kw }
+        searchHistory.add(SearchHistoryItem(kw, userId))
+        val recent = searchHistory.sortedByDescending { it.time }.take(MAX_SEARCH_HISTORY)
+        searchHistory.clear()
+        searchHistory.addAll(recent)
+        persistSearchHistory()
+    }
+
+    override suspend fun getSearchHistory(userId: Int): List<String> = synchronized(lock) {
+        searchHistory.filter { it.userId == userId }
+            .sortedByDescending { it.time }
+            .map { it.keyword }
+    }
+
+    override suspend fun clearSearchHistory(userId: Int) = synchronized(lock) {
+        searchHistory.removeAll { it.userId == userId }
+        persistSearchHistory()
+    }
+
     // ---------------- 订单状态 ----------------
     override suspend fun shipOrder(orderId: Int, sellerId: Int): Boolean = synchronized(lock) {
         val index = orders.indexOfFirst { it.id == orderId }
@@ -414,6 +443,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
     private fun persistMessages() = write(messagesFile, ArrayList(messages))
     private fun persistBrowse() = write(browseFile, ArrayList(browse))
     private fun persistReviews() = write(reviewsFile, ArrayList(reviews))
+    private fun persistSearchHistory() = write(searchHistoryFile, ArrayList(searchHistory))
 
     /** 旧版本订单缺少 status 字段（反序列化为 null），统一迁移为已完成。 */
     private fun migrateLegacyOrders() {
