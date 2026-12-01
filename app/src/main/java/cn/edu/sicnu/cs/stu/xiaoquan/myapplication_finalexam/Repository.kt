@@ -10,7 +10,7 @@ import java.io.ObjectOutputStream
  * 使用对象序列化 ObjectOutputStream 将用户、商品、订单写入应用私有目录，
  * 对应作业六中的“对象序列化和文件存储”。
  */
-object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao, ReviewDao, SearchHistoryDao {
+object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao, ReviewDao, SearchHistoryDao, FavoriteDao {
 
     private val lock = Any()
     private lateinit var dir: File
@@ -22,6 +22,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
     private val browse = ArrayList<BrowseItem>()
     private val reviews = ArrayList<Review>()
     private val searchHistory = ArrayList<SearchHistoryItem>()
+    private val favorites = ArrayList<FavoriteItem>()
     private var initialized = false
 
     private const val MAX_SEARCH_HISTORY = 20
@@ -34,6 +35,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
     private val browseFile: File get() = File(dir, "browse.dat")
     private val reviewsFile: File get() = File(dir, "reviews.dat")
     private val searchHistoryFile: File get() = File(dir, "search_history.dat")
+    private val favoritesFile: File get() = File(dir, "favorites.dat")
 
     fun init(context: Context) {
         if (initialized) return
@@ -48,6 +50,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
             browse.addAll(readList(browseFile))
             reviews.addAll(readList(reviewsFile))
             searchHistory.addAll(readList(searchHistoryFile))
+            favorites.addAll(readList(favoritesFile))
             migrateLegacyOrders()
             seedIfEmpty()
             initialized = true
@@ -315,6 +318,33 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
             .mapNotNull { item -> goods.find { it.id == item.goodsId } }
     }
 
+    // ---------------- 收藏 ----------------
+
+    override suspend fun toggleFavorite(goodsId: Int, userId: Int): Boolean = synchronized(lock) {
+        // 已收藏：取消收藏，并返回 false 表示当前未收藏
+        val existed = favorites.any { it.goodsId == goodsId && it.userId == userId }
+        if (existed) {
+            favorites.removeAll { it.goodsId == goodsId && it.userId == userId }
+            persistFavorites()
+            return@synchronized false
+        }
+        // 未收藏：商品必须存在才允许加入，避免收藏已删除的商品
+        if (goods.none { it.id == goodsId }) return@synchronized false
+        favorites.add(FavoriteItem(goodsId, userId))
+        persistFavorites()
+        true
+    }
+
+    override suspend fun isFavorited(goodsId: Int, userId: Int): Boolean = synchronized(lock) {
+        favorites.any { it.goodsId == goodsId && it.userId == userId }
+    }
+
+    override suspend fun getFavoriteGoods(userId: Int): List<Goods> = synchronized(lock) {
+        favorites.filter { it.userId == userId }
+            .sortedByDescending { it.favoritedAt }
+            .mapNotNull { item -> goods.find { it.id == item.goodsId } }
+    }
+
     // ---------------- 搜索历史 ----------------
 
     override suspend fun addSearchHistory(keyword: String, userId: Int) = synchronized(lock) {
@@ -444,6 +474,7 @@ object Repository : UserDao, GoodsDao, OrderDao, CartDao, MessageDao, BrowseDao,
     private fun persistBrowse() = write(browseFile, ArrayList(browse))
     private fun persistReviews() = write(reviewsFile, ArrayList(reviews))
     private fun persistSearchHistory() = write(searchHistoryFile, ArrayList(searchHistory))
+    private fun persistFavorites() = write(favoritesFile, ArrayList(favorites))
 
     /** 旧版本订单缺少 status 字段（反序列化为 null），统一迁移为已完成。 */
     private fun migrateLegacyOrders() {
